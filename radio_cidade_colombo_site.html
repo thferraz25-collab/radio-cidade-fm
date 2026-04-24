@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rádio Cidade FM 87,9 | O som que conecta nossa gente</title>
+  <meta name="description" content="Rádio Cidade FM 87,9: uma nova rádio para Colombo-PR. O som que conecta nossa gente." />
+  <style>
+    :root {
+      --verde-profundo: #003b42;
+      --verde: #07545f;
+      --verde-claro: #4f8b99;
+      --dourado: #d7b46a;
+      --dourado-2: #f0d28a;
+      --branco: #ffffff;
+      --gelo: #e8f5f6;
+      --cinza: #eef3f4;
+      --texto: #102a2f;
+      --sombra: 0 20px 50px rgba(0, 31, 36, 0.22);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--texto);
+      background: var(--gelo);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(0, 59, 66, 0.96);
+      backdrop-filter: blur(10px);
+      color: var(--branco);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .logo-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--dourado), var(--dourado-2));
+      display: grid;
+      place-items: center;
+      color: var(--verde-profundo);
+      font-size: 25px;
+      font-weight: 900;
+      box-shadow: 0 10px 24px rgba(215, 180, 106, 0.35);
+    }
+
+    .logo small {
+      display: block;
+      color: var(--dourado-2);
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    nav a:hover { color: var(--dourado-2); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 21px;
+      border-radius: 999px;
+      font-weight: 800;
+      transition: 0.2s ease;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--dourado), var(--dourado-2));
+      color: var(--verde-profundo);
+      box-shadow: 0 12px 26px rgba(215, 180, 106, 0.32);
+    }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .btn-secondary { background: var(--branco); color: var(--verde-profundo); }
+
+    .hero {
+      background:
+        radial-gradient(circle at 83% 10%, rgba(215, 180, 106, 0.35), transparent 24%),
+        linear-gradient(135deg, var(--verde-profundo), var(--verde));
+      color: var(--branco);
+      padding: 88px 0 44px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -120px -220px auto;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      border: 44px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: 38px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.11);
+      color: var(--dourado-2);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 82px);
+      line-height: 0.92;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: -2px;
+    }
+    .hero h1 span { color: var(--dourado-2); }
+    .hero p {
+      color: #def3f4;
+      font-size: 20px;
+      max-width: 640px;
+      margin-bottom: 28px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .brand-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 30px;
+      padding: 30px;
+      box-shadow: var(--sombra);
+      text-align: center;
+    }
+
+    .station-logo {
+      background: var(--verde-profundo);
+      border-radius: 30px;
+      padding: 34px 24px;
+      border: 2px solid rgba(215, 180, 106, 0.55);
+      margin-bottom: 20px;
+    }
+
+    .station-logo .fm { font-size: 34px; font-weight: 900; color: var(--branco); line-height: 1; }
+    .station-logo .cidade { font-size: 58px; font-weight: 900; color: var(--branco); line-height: 0.95; letter-spacing: -3px; }
+    .station-logo .freq { font-size: 56px; font-weight: 900; color: var(--dourado-2); line-height: 1; }
+    .station-logo .slogan { color: var(--dourado-2); font-size: 14px; margin-top: 8px; }
+
+    .player-box {
+      background: var(--branco);
+      color: var(--verde-profundo);
+      border-radius: 22px;
+      padding: 20px;
+      text-align: center;
+    }
+    .player-box strong { display: block; font-size: 22px; margin-bottom: 6px; }
+    .audio-placeholder {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--cinza);
+      font-size: 14px;
+      color: #50656a;
+    }
+
+    section { padding: 72px 0; }
+    .section-title { text-align: center; margin-bottom: 38px; }
+    .section-title span {
+      color: var(--dourado);
+      font-weight: 900;
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 1.2px;
+    }
+    .section-title h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      color: var(--verde-profundo);
+      margin-top: 8px;
+    }
+
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .card {
+      background: var(--branco);
+      padding: 28px;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0, 31, 36, 0.08);
+      border: 1px solid rgba(7, 84, 95, 0.1);
+    }
+    .card h3 { color: var(--verde-profundo); margin-bottom: 10px; font-size: 22px; }
+    .icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 17px;
+      background: rgba(215, 180, 106, 0.18);
+      color: var(--verde-profundo);
+      font-size: 27px;
+      margin-bottom: 16px;
+    }
+
+    .programacao { background: var(--branco); }
+    .schedule { display: grid; gap: 14px; max-width: 900px; margin: 0 auto; }
+    .schedule-item {
+      display: grid;
+      grid-template-columns: 140px 1fr auto;
+      align-items: center;
+      gap: 16px;
+      background: var(--gelo);
+      border-radius: 20px;
+      padding: 18px;
+      border-left: 7px solid var(--dourado);
+    }
+    .time { color: var(--verde-profundo); font-weight: 900; font-size: 18px; }
+    .badge {
+      background: var(--verde-profundo);
+      color: var(--dourado-2);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .cta {
+      background: linear-gradient(135deg, var(--verde-profundo), var(--verde));
+      color: var(--branco);
+      border-radius: 34px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 24px;
+      box-shadow: var(--sombra);
+      border: 1px solid rgba(215, 180, 106, 0.35);
+    }
+    .cta h2 { font-size: clamp(28px, 4vw, 42px); margin-bottom: 8px; }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .contact-box {
+      background: var(--branco);
+      border-radius: 26px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 31, 36, 0.08);
+    }
+    .contact-box h3 { color: var(--verde-profundo); margin-bottom: 16px; }
+    .contact-list { list-style: none; display: grid; gap: 12px; }
+    .contact-list li { background: var(--gelo); border-radius: 14px; padding: 14px; }
+
+    footer {
+      background: var(--verde-profundo);
+      color: #c7e2e5;
+      padding: 34px 0;
+      text-align: center;
+    }
+    footer strong { color: var(--branco); }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #25d366;
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      z-index: 20;
+    }
+
+    @media (max-width: 900px) {
+      nav ul { display: none; }
+      .hero-grid, .cards, .contact-grid, .cta { grid-template-columns: 1fr; }
+      .schedule-item { grid-template-columns: 1fr; }
+      .station-logo .cidade { font-size: 44px; }
+      .station-logo .freq { font-size: 46px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- TROQUE AQUI: coloque seu número com DDD no formato 5541999999999 -->
+  <a class="whatsapp-float" href="https://wa.me/5541999999999" target="_blank" aria-label="WhatsApp">☘</a>
+
+  <header>
+    <div class="container nav">
+      <a href="#inicio" class="logo">
+        <div class="logo-icon">FM</div>
+        <div>
+          Rádio Cidade FM
+          <small>O som que conecta nossa gente</small>
+        </div>
+      </a>
+
+      <nav>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#programacao">Programação</a></li>
+          <li><a href="#anuncie">Anuncie</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn-primary" href="#ouvir">▶ Ouça ao vivo</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="tag">Vem aí a nova rádio de Colombo-PR</span>
+          <h1>Rádio Cidade <span>FM</span></h1>
+          <p>
+            Uma nova voz, uma nova história. A rádio para chamar de nossa: música, informação, entretenimento e conexão com a nossa gente.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#ouvir">▶ Ouvir ao vivo</a>
+            <a class="btn btn-secondary" href="#anuncie">📢 Quero anunciar</a>
+          </div>
+        </div>
+
+        <div id="ouvir" class="brand-card">
+          <div class="station-logo">
+            <div class="fm">FM</div>
+            <div class="cidade">CIDADE</div>
+            <div class="freq">87,9</div>
+            <div class="slogan">O som que conecta nossa gente.</div>
+          </div>
+          <div class="player-box">
+            <strong>Ao vivo</strong>
+            <p>Rádio Cidade FM 87,9</p>
+            <div class="audio-placeholder">
+              Aqui entra o player da rádio online.<br />
+              Quando você tiver o link do streaming, é só trocar este bloco.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="container">
+        <div class="section-title">
+          <span>Sobre a rádio</span>
+          <h2>Uma rádio para chamar de nossa</h2>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <div class="icon">🎵</div>
+            <h3>Música de qualidade</h3>
+            <p>Uma programação musical moderna, popular e feita para acompanhar o dia a dia dos ouvintes.</p>
+          </div>
+
+          <div class="card">
+            <div class="icon">📰</div>
+            <h3>Informação local</h3>
+            <p>Notícias, prestação de serviço, trânsito, eventos e informações importantes para Colombo e região.</p>
+          </div>
+
+          <div class="card">
+            <div class="icon">🤝</div>
+            <h3>Conexão com a comunidade</h3>
+            <p>Espaço para moradores, comerciantes, artistas, projetos sociais e histórias da nossa gente.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="programacao" class="programacao">
+      <div class="container">
+        <div class="section-title">
+          <span>Grade</span>
+          <h2>Programação</h2>
+        </div>
+
+        <div class="schedule">
+          <div class="schedule-item">
+            <div class="time">06h às 09h</div>
+            <div><h3>Bom Dia Cidade</h3><p>Informação, música e energia para começar bem o dia.</p></div>
+            <span class="badge">Manhã</span>
+          </div>
+          <div class="schedule-item">
+            <div class="time">09h às 12h</div>
+            <div><h3>Cidade Hits</h3><p>Os maiores sucessos e a participação dos ouvintes.</p></div>
+            <span class="badge">Música</span>
+          </div>
+          <div class="schedule-item">
+            <div class="time">12h às 14h</div>
+            <div><h3>Jornal da Cidade</h3><p>Notícias, entrevistas e prestação de serviço.</p></div>
+            <span class="badge">Notícias</span>
+          </div>
+          <div class="schedule-item">
+            <div class="time">14h às 18h</div>
+            <div><h3>Tarde Cidade</h3><p>Interação, promoções, recados e muita música.</p></div>
+            <span class="badge">Ao vivo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="anuncie">
+      <div class="container">
+        <div class="cta">
+          <div>
+            <h2>Anuncie na Rádio Cidade FM</h2>
+            <p>Divulgue sua marca para Colombo com chamadas comerciais, entrevistas, promoções e presença digital.</p>
+          </div>
+          <a class="btn btn-primary" href="https://wa.me/5541999999999" target="_blank">Falar no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <div class="section-title">
+          <span>Fale conosco</span>
+          <h2>Contato</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-box">
+            <h3>Rádio Cidade FM 87,9</h3>
+            <ul class="contact-list">
+              <li><strong>WhatsApp:</strong> (41) 99999-9999</li>
+              <li><strong>E-mail:</strong> contato@radiocidadefm.com.br</li>
+              <li><strong>Instagram:</strong> @radiocidadefm</li>
+              <li><strong>Cidade:</strong> Colombo - Paraná</li>
+            </ul>
+          </div>
+
+          <div class="contact-box">
+            <h3>Envie sua mensagem</h3>
+            <p>Peça música, mande recado, divulgue um evento ou anuncie sua empresa com a nova rádio da cidade.</p>
+            <br />
+            <a class="btn btn-primary" href="https://wa.me/5541999999999" target="_blank">Chamar no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>Rádio Cidade FM 87,9</strong> © 2026 - Todos os direitos reservados.</p>
+      <p>O som que conecta nossa gente.</p>
+    </div>
+  </footer>
+</body>
+</html>
